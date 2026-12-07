@@ -208,10 +208,10 @@
     .footer-note span { display: block; font-family: var(--title); font-style: normal; font-size: 11px; letter-spacing: .35em; color: var(--gold-deep); margin-bottom: 6px; }
 
     /* ---------- ampliação ---------- */
-    .lightbox { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; background: rgba(15,28,58,.94); }
+    .lightbox { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; background: rgba(12,22,48,.99); }
     .lightbox.open { display: flex; }
-    .lb-stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; padding: 64px 60px 8px; }
-    .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; opacity: 0; transition: opacity .25s; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+    .lb-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+    .lb-stage img { position: absolute; top: 64px; bottom: 8px; left: 60px; right: 60px; width: calc(100% - 120px); height: calc(100% - 72px); object-fit: contain; opacity: 0; transition: opacity .25s; }
     .lb-stage img.loaded { opacity: 1; }
     .lb-spin { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: none; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 99px; background: rgba(255,255,255,.14); color: #fff; font-size: 13px; }
     .lb-ring { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: var(--gold); animation: spin 1s linear infinite; }
@@ -260,7 +260,7 @@
       .search-row { flex-direction: column; }
       .footer-panel { flex-direction: column; align-items: stretch; }
       .footer-panel .btn { width: 100%; }
-      .lb-stage { padding: 62px 6px 6px; }
+      .lb-stage img { top: 56px; bottom: 6px; left: 6px; right: 6px; width: calc(100% - 12px); height: calc(100% - 62px); }
       .lb-nav { width: 40px; height: 40px; } .lb-prev { left: 4px; } .lb-next { right: 4px; }
       .lb-bar { flex-direction: column; gap: 10px; }
       .lb-sel { width: 100%; }
@@ -292,7 +292,6 @@
       </div>
     </div>
 
-    <p class="eyebrow" id="eyebrow"></p>
     <h1 id="clientName"></h1>
     <p class="tagline">Aniversário sob o manto de Maria</p>
     <div class="divider" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1.6 3.2 1.6 6.4 0 9.6-1.6-3.2-1.6-6.4 0-9.6zm0 20c-1.6-3.2-1.6-6.4 0-9.6 1.6 3.2 1.6 6.4 0 9.6zM2 12c3.2-1.6 6.4-1.6 9.6 0-3.2 1.6-6.4 1.6-9.6 0zm20 0c-3.2 1.6-6.4 1.6-9.6 0 3.2-1.6 6.4-1.6 9.6 0z"/></svg></div>
@@ -359,7 +358,6 @@
     // ============ CONFIGURAÇÃO DESTA CLIENTE ============
     const CONFIG = {
       CLIENTE: 'Geísa',
-      CHAMADA: 'Ave Maria',
       MAX_SELECAO: 30,
       API_URL: 'https://script.google.com/macros/s/AKfycbw8ycshPdtT9DLYtv-QEeXAzW3BZg8Nze82q4A_xosb3Pp7bt0AnURG84Qzni8KLGFc/exec',                                // cole aqui o endereço /exec do Apps Script
       THUMB: 'w400',                              // tamanho das miniaturas
@@ -397,7 +395,6 @@
     const MAX = CONFIG.MAX_SELECAO;
 
     document.title = 'Seleção de fotografias | ' + CONFIG.CLIENTE;
-    $('eyebrow').textContent = CONFIG.CHAMADA;
     $('clientName').textContent = CONFIG.CLIENTE;
     $('subtitle').innerHTML = 'Escolha as ' + MAX + ' fotos que você quer ver editadas.<br>Cada escolha acende uma conta do terço.';
     $('maxLabel').textContent = MAX;
